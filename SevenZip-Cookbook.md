@@ -25,7 +25,7 @@ SVZArchive* archive = [SVZArchive archiveWithURL:[NSURL fileURLWithPath:@"foobar
                                  createIfMissing:NO
                                            error:NULL];
 SVZArchiveEntry* entry = archive.entries.firstObject;
-NSData* data = [entry newDataWithPassword:nil error:NULL];
+NSData* data = [entry extractedDataWithPassword:nil error:NULL];
 ```
 
 ### <a name="extracting-to-disk"></a>Extracting a file to disk
@@ -47,7 +47,7 @@ SVZArchive* archive = [SVZArchive archiveWithURL:[NSURL fileURLWithPath:@"new.7z
                                            error:NULL];
 SVZArchiveEntry* dirEntry = [SVZArchiveEntry archiveEntryWithDirectoryName:@"somedir"];
 SVZArchiveEntry* fileEntry = [SVZArchiveEntry archiveEntryWithFileName:@"somedir/somefile.txt"
-                                                                   url:[NSURL fileURLWithPath:@"/path/to/somefile.txt"]];
+                                                         contentsOfURL:[NSURL fileURLWithPath:@"/path/to/somefile.txt"]];
 [archive updateEntries:@[dirEntry, fileEntry] error:NULL];
 ```
 
@@ -59,7 +59,7 @@ SVZArchive* archive = [SVZArchive archiveWithURL:[NSURL fileURLWithPath:@"foobar
                                            error:NULL];
 NSMutableArray* entries = [archive.entries mutableCopy];
 SVZArchiveEntry* fileEntry = [SVZArchiveEntry archiveEntryWithFileName:@"somedir/somefile.txt"
-                                                                   url:[NSURL fileURLWithPath:@"/path/to/somefile.txt"]];
+                                                         contentsOfURL:[NSURL fileURLWithPath:@"/path/to/somefile.txt"]];
 [entries addObject:newEntry];
 [archive updateEntries:entries error:NULL];
 ```
