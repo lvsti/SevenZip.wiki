@@ -9,9 +9,9 @@
 
 ### <a name="reading"></a>Reading archive contents
 
-#### Swift
+#### Swift 3
 ```swift
-let archive = SVZArchive(URL: NSURL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
+let archive = SVZArchive(url: URL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
 for entry in archive.entries {
     NSLog("%@", entry.name);
 }
@@ -29,9 +29,9 @@ for (SVZArchiveEntry* entry in archive.entries) {
 
 ### <a name="extracting-to-memory"></a>Extracting a file to memory
 
-#### Swift
+#### Swift 3
 ```swift
-let archive = SVZArchive(URL: NSURL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
+let archive = SVZArchive(url: URL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
 let entry = archive.entries.first!
 let data = try! entry.extractedData();
 ```
@@ -47,11 +47,11 @@ NSData* data = [entry extractedDataWithPassword:nil error:NULL];
 
 ### <a name="extracting-to-disk"></a>Extracting a file to disk
 
-#### Swift
+#### Swift 3
 ```swift
-let archive = SVZArchive(URL: NSURL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
+let archive = SVZArchive(url: URL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
 let entry = archive.entries.first!
-try! entry.extractToDirectoryAtURL(NSURL(fileURLWithPath: "stuff.txt"))
+try! entry.extractToDirectory(at: URL(fileURLWithPath: "stuff.txt"))
 ```
 
 #### ObjC
@@ -66,12 +66,12 @@ SVZArchiveEntry* entry = archive.entries.firstObject;
 
 ### <a name="creating"></a>Creating a new archive
 
-#### Swift
+#### Swift 3
 ```swift
-let archive = SVZArchive(URL: NSURL(fileURLWithPath: "new.7z"), createIfMissing: true)!
+let archive = SVZArchive(url: URL(fileURLWithPath: "new.7z"), createIfMissing: true)!
 let dirEntry = SVZArchiveEntry(directoryName: "somedir")!
 let fileEntry = SVZArchiveEntry(fileName: "somedir/somefile.txt", 
-                                contentsOfURL: NSURL(fileURLWithPath: "/path/to/somefile.txt"))!
+                                contentsOf: URL(fileURLWithPath: "/path/to/somefile.txt"))!
 try! archive.updateEntries([dirEntry, fileEntry])
 ```
 
@@ -88,12 +88,12 @@ SVZArchiveEntry* fileEntry = [SVZArchiveEntry archiveEntryWithFileName:@"somedir
 
 ### <a name="adding"></a>Adding a file to an existing archive
 
-#### Swift
+#### Swift 3
 ```swift
-let archive = SVZArchive(URL: NSURL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
+let archive = SVZArchive(url: URL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
 var entries = archive.entries
 let newEntry = SVZArchiveEntry(fileName: "somedir/somefile.txt",
-                               contentsOfURL: NSURL(fileURLWithPath: "/path/to/somefile.txt"))!
+                               contentsOf: URL(fileURLWithPath: "/path/to/somefile.txt"))!
 entries.append(newEntry)
 try! archive.updateEntries(entries)
 ```
@@ -112,9 +112,9 @@ SVZArchiveEntry* newEntry = [SVZArchiveEntry archiveEntryWithFileName:@"somedir/
 
 ### <a name="removing"></a>Removing a file from an archive
 
-#### Swift
+#### Swift 3
 ```swift
-let archive = SVZArchive(URL: NSURL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
+let archive = SVZArchive(url: URL(fileURLWithPath: "foobar.7z"), createIfMissing: false)!
 var entries = archive.entries
 entries.removeFirst()
 try! archive.updateEntries(entries)
